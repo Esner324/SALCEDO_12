@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Salcedo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="contenedor">
+
+    <!-- Sección de discos giratorios con la foto en el centro -->
+    <section class="tocadiscos" aria-label="Disco giratorio con fotografía">
+      <div class="disco-contenedor" id="discoContenedor" title="Haz clic para pausar o girar">
+        <div class="disco-exterior" id="discoExterior">
+          <div class="disco-vinilo" id="discoVinilo">
+            <div class="foto-centro">
+              <img src="207123_2.jpg" alt="Foto con Salcedo" id="fotoCentral">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-control" id="btnPausar">
+        <span class="punto-estado" id="puntoEstado"></span>
+        <span id="textoEstado">Pausar disco</span>
+      </button>
+    </section>
+
+    <!-- Dedicatoria principal -->
+    <section class="tarjeta-mensaje">
+      <p class="dedicatoria">
+        “Se que no tuve tiempo para decirlo en la mañana, y en la tarde estaba en parciales, pero esto es para ti, gracias por lo momentos que jugamos juntos en básquet, Salcedo.”
+      </p>
+    </section>
+
+    <!-- Marco de foto inferior -->
+    <section class="seccion-marco">
+      <div class="marco-foto">
+        <img src="207123_2.jpg" alt="Recuerdo" id="fotoMarco">
+      </div>
+
+      <div class="acciones-foto">
+  
+        <input type="file" id="inputFoto" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <!-- Saludo común y sencillo de cumpleaños abajo -->
+    <footer class="pie-cumple">
+      <p>Feliz cumpleaños, Salcedo. Que la pases de lo mejor hoy y siempre.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

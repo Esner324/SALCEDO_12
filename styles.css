@@ -1,0 +1,279 @@
+:root {
+  --negro-fondo: #121011;
+  --negro-tarjeta: #1a1618;
+  --rojo-vino: #6e1926;
+  --rojo-vino-suave: #8a2232;
+  --crema: #f4efec;
+  --crema-suave: #cbbec2;
+  --acento-basquet: #c86d3b;
+  --borde-sutil: rgba(244, 239, 236, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top center, #3b1017 0%, var(--negro-fondo) 68%);
+  color: var(--crema);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 56px;
+  line-height: 1.65;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+/* --- Discos Giratorios --- */
+.tocadiscos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.disco-contenedor {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Disco exterior rojo vino con líneas sutiles de básquet */
+.disco-exterior {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    #4c111b,
+    var(--rojo-vino),
+    #460f18,
+    var(--rojo-vino-suave),
+    #4c111b
+  );
+  border: 1.5px solid rgba(200, 109, 59, 0.38);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  animation: girarHorario 28s linear infinite;
+}
+
+.disco-exterior::before,
+.disco-exterior::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 239, 236, 0.16);
+  pointer-events: none;
+}
+
+.disco-exterior::after {
+  inset: 28px;
+  border-style: solid;
+  border-color: rgba(200, 109, 59, 0.25);
+}
+
+/* Disco interior tipo vinilo negro */
+.disco-vinilo {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    #181617 0px,
+    #181617 3px,
+    #221e20 4px,
+    #181617 6px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: girarAntihorario 22s linear infinite;
+}
+
+/* Foto central */
+.foto-centro {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--rojo-vino-suave);
+  box-shadow: 0 0 0 4px #141213, 0 8px 20px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  background-color: #1f1b1d;
+}
+
+.foto-centro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.pausado {
+  animation-play-state: paused !important;
+}
+
+.btn-control {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--borde-sutil);
+  color: var(--crema-suave);
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-control:hover {
+  background: rgba(110, 25, 38, 0.35);
+  color: var(--crema);
+}
+
+.punto-estado {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--acento-basquet);
+}
+
+/* --- Tarjeta de Dedicatoria --- */
+.tarjeta-mensaje {
+  width: 100%;
+  background: linear-gradient(160deg, rgba(110, 25, 38, 0.22), rgba(26, 22, 24, 0.85));
+  border: 1px solid rgba(138, 34, 50, 0.4);
+  border-radius: 18px;
+  padding: 28px 26px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dedicatoria {
+  font-family: 'Lora', serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--crema);
+  font-weight: 400;
+}
+
+/* --- Marco de Foto Inferior --- */
+.seccion-marco {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.marco-foto {
+  width: 100%;
+  max-width: 340px;
+  background-color: var(--negro-tarjeta);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--borde-sutil);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.marco-foto img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 8px;
+  display: block;
+}
+
+.btn-foto {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--crema-suave);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--borde-sutil);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-foto:hover {
+  background: rgba(110, 25, 38, 0.35);
+  color: var(--crema);
+}
+
+/* --- Saludo final de cumpleaños --- */
+.pie-cumple {
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde-sutil);
+  width: 100%;
+  text-align: center;
+}
+
+.pie-cumple p {
+  font-family: 'Lora', serif;
+  font-size: 1.05rem;
+  color: var(--crema-suave);
+}
+
+/* --- Animaciones --- */
+@keyframes girarHorario {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes girarAntihorario {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .disco-contenedor {
+    width: 250px;
+    height: 250px;
+  }
+
+  .disco-vinilo {
+    width: 190px;
+    height: 190px;
+  }
+
+  .foto-centro {
+    width: 126px;
+    height: 126px;
+  }
+
+  .dedicatoria {
+    font-size: 1.05rem;
+  }
+}
